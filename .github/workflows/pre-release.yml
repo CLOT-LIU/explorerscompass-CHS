@@ -89,14 +89,14 @@ jobs:
 
       - name: 打包资源包
         run: |
-          zip -r release.zip . -x "*.git*" "*.github*" "*.DS_Store"
+          zip -r "explorerscompass-CHS-${{ steps.version.outputs.new_tag }}.zip" . -x "*.git*" "*.github*" "*.DS_Store"
 
       - name: 创建 Pre-release
         if: steps.commits.outputs.count > 0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${{ steps.version.outputs.new_tag }}" release.zip \
+          gh release create "${{ steps.version.outputs.new_tag }}" "explorerscompass-CHS-${{ steps.version.outputs.new_tag }}.zip" \
             --title "${{ steps.version.outputs.new_tag }} 测试版" \
             --notes-file release_body.md \
             --prerelease

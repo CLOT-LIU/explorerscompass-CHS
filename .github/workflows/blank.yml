@@ -20,13 +20,13 @@ jobs:
     - name: Create zip file
       run: |
         # 假设你想压缩整个仓库内容，排除.git和.github目录
-        zip -r release.zip . -x "*.git*" "*.github*" "*.DS_Store"
+        zip -r "explorerscompass-CHS-${{ github.ref_name }}.zip" . -x "*.git*" "*.github*" "*.DS_Store"
 
     - name: 创建正式版 Release
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
-        gh release create "${{ github.ref_name }}" release.zip \
+        gh release create "${{ github.ref_name }}" "explorerscompass-CHS-${{ github.ref_name }}.zip" \
           --title "${{ github.ref_name }} 正式版" \
           --notes "正式版发布" \
           --latest
